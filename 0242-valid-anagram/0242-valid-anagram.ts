@@ -1,16 +1,22 @@
 function isAnagram(s: string, t: string): boolean {
-    if (s.length !== t.length) {
+   let isAnagram = true;
+  if (s.length !== t.length) {
     return false;
   }
-  s = s.split("").sort().join("");
-  t = t.split("").sort().join("");
 
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] !== t[i]) {
-      console.log(s[i], t[i]);
-      return false;
-    }
+  const count = new Array(26).fill(0);
+
+  for (let i = 0; i <= s.length; i++) {
+    count[s.charCodeAt(i) - "a".charCodeAt(0)]++;
+    count[t.charCodeAt(i) - "a".charCodeAt(0)]--;
   }
-  return true;
+
+  count.map((c) => {
+    if (c !== 0) {
+      isAnagram = false;
+    }
+  });
+
+  return isAnagram;
 
 };
