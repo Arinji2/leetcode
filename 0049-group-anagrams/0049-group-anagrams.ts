@@ -1,36 +1,22 @@
 function groupAnagrams(strs: string[]): string[][] {
-      let result: string[][] = [];
-  const groups = new Map<string, string[]>();
+        const groups = new Map<string, string[]>();
 
-  strs.forEach((e) => {
-    let counter = new Map<string, number>();
-    e.split("").forEach((l) => {
-      const count = counter.get(l);
-      if (!count) {
-        counter.set(l, 1);
-      } else {
-        counter.set(l, count + 1);
-      }
-    });
+  for (const word of strs) {
+    const count = new Array(26).fill(0);
 
-    const alphabet = "abcdefghijklmnopqrstuvwxyz";
-
-    let key = "";
-
-    for (const letter of alphabet) {
-      key += `${counter.get(letter) ?? 0}#`;
+    for (const char of word) {
+      count[char.charCodeAt(0) - 97]++;
     }
+
+    const key = count.join("#");
+
     if (!groups.has(key)) {
       groups.set(key, []);
     }
 
-    groups.get(key)!.push(e);
-  });
+    groups.get(key)!.push(word);
+  }
 
-  groups.forEach((val) => {
-    result.push(val);
-  });
-
-  return result;
+  return Array.from(groups.values());
 
 };
