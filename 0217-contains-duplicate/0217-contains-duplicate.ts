@@ -1,14 +1,5 @@
 function containsDuplicate(nums: number[]): boolean {
-      const map = new Map<number, number>();
+        return new Set(nums).size != nums.length;
 
-  for (const num of nums) {
-    if (map.has(num)) {
-      return true;
-    } else {
-      map.set(num, 1);
-    }
-  }
-
-  return false;
 
 };
