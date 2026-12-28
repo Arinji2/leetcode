@@ -1,32 +1,38 @@
 function topKFrequent(nums: number[], k: number): number[] {
-        const arr: number[][] = Array.from({ length: nums.length + 1 }, () => []);
-  const map = new Map<number, number>();
-  const result: number[] = [];
-
-  nums.forEach((e) => {
-    const count = map.get(e);
-    if (count) {
-      map.set(e, count + 1);
+  const nMap = new Map<number, number>();
+  nums.forEach((val) => {
+    if (nMap.has(val)) {
+      const data = nMap.get(val)!;
+      nMap.set(val, data + 1);
     } else {
-      map.set(e, 1);
+      nMap.set(val, 1);
     }
   });
 
-  map.forEach((val, num) => {
-    arr[val].push(num);
+  const bMap = new Map<number, number[]>();
+
+  nMap.forEach((val, key) => {
+    if (bMap.has(val)) {
+      const items = bMap.get(val)!;
+      items.push(key);
+    } else {
+      bMap.set(val, [key]);
+    }
   });
 
-  let i = nums.length;
-  while (k > 0) {
-    let data = arr[i];
-    if (data.length !== 0) {
-      result.push(data.pop()!);
-      k--;
-    } else {
-      i--;
+  let finalArray = [];
+
+  for (let i = nums.length; i > 0; i--) {
+    if (k == 0) {
+      break;
+    }
+    if (bMap.has(i)) {
+      const data = bMap.get(i)!;
+      k = k - data.length;
+      finalArray.push(...data);
     }
   }
 
-  return result;
+  return finalArray;
 
 };
